@@ -22,7 +22,7 @@ MeOp_2026/
 │   └── README.md
 ├── Lab4/
 │   ├── dp_variant_2.py
-│   └── README.md
+│   ├── README.md
+│   └── Lab4_Report.pdf
 ├── .gitignore
 └── README.md
-```
