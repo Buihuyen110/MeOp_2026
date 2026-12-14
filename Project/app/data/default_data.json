@@ -1,0 +1,150 @@
+{
+    "planning_horizon": 12,
+    "products": [
+        {
+            "name": "EcoPlate",
+            "price": 900.0,
+            "production_cost": 550.0,
+            "good_rate": 0.97,
+            "bagasse_usage": 0.04444,
+            "m1_time": 0.004,
+            "m2_time": 0.005
+        },
+        {
+            "name": "EcoBowl",
+            "price": 1300.0,
+            "production_cost": 800.0,
+            "good_rate": 0.96,
+            "bagasse_usage": 0.05556,
+            "m1_time": 0.005,
+            "m2_time": 0.006
+        },
+        {
+            "name": "EcoBox",
+            "price": 2500.0,
+            "production_cost": 1550.0,
+            "good_rate": 0.95,
+            "bagasse_usage": 0.11111,
+            "m1_time": 0.01,
+            "m2_time": 0.012
+        }
+    ],
+    "base_demand": [
+        [
+            3960.0,
+            2700.0,
+            1530.0
+        ],
+        [
+            4140.0,
+            2790.0,
+            1620.0
+        ],
+        [
+            4320.0,
+            2880.0,
+            1710.0
+        ],
+        [
+            4500.0,
+            2970.0,
+            1800.0
+        ],
+        [
+            4680.0,
+            3060.0,
+            1890.0
+        ],
+        [
+            4500.0,
+            3150.0,
+            1980.0
+        ],
+        [
+            4320.0,
+            3240.0,
+            1890.0
+        ],
+        [
+            4500.0,
+            3150.0,
+            1800.0
+        ],
+        [
+            4680.0,
+            3060.0,
+            1710.0
+        ],
+        [
+            4500.0,
+            2970.0,
+            1800.0
+        ],
+        [
+            4320.0,
+            2880.0,
+            1890.0
+        ],
+        [
+            4500.0,
+            2970.0,
+            1980.0
+        ]
+    ],
+    "warehouse": {
+        "initial_stock": 600.0,
+        "weekly_delivery": 600.0,
+        "max_capacity": 1200.0,
+        "intermediate_stock_limit": 600.0
+    },
+    "machines": {
+        "m1_capacity": 70.0,
+        "m2_capacity": 70.0,
+        "m1_overtime_max": 7.0,
+        "m2_overtime_max": 7.0,
+        "m1_overtime_cost": 23000.0,
+        "m2_overtime_cost": 19000.0
+    },
+    "grid": {
+        "min_stock": 0.0,
+        "max_stock": 600.0,
+        "step": 10.0
+    },
+    "demand_scenarios": [
+        {
+            "name": "low",
+            "coefficient": 0.9,
+            "probability": 0.2
+        },
+        {
+            "name": "base",
+            "coefficient": 1.0,
+            "probability": 0.6
+        },
+        {
+            "name": "high",
+            "coefficient": 1.1,
+            "probability": 0.2
+        }
+    ],
+    "quality_scenarios": [
+        {
+            "name": "high_quality",
+            "defect_adjustment": -0.01,
+            "probability": 0.2
+        },
+        {
+            "name": "base_quality",
+            "defect_adjustment": 0.0,
+            "probability": 0.6
+        },
+        {
+            "name": "low_quality",
+            "defect_adjustment": 0.01,
+            "probability": 0.2
+        }
+    ],
+    "procurement": {
+        "additional_bagasse_cost": 1400.0
+    }
+}
