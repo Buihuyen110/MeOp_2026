@@ -1,0 +1,41 @@
+@startuml 'Диаграмма развертывания приложения EcoFiber'
+left to right direction
+skinparam componentStyle rectangle
+
+node "Рабочая станция пользователя" <<device>> as workstation {
+  node "Операционная система" <<executionEnvironment>> as os {
+    node "Среда выполнения Python 3" <<executionEnvironment>> as python {
+      artifact "EcoFiber application" as app {
+        artifact "main.py" as main
+        artifact "model/\nparameters.py\nproduction_model.py\nvalidation.py" as model
+        artifact "solvers/\nsolver_interface.py\nbellman.py\nsimplex.py" as solvers
+        artifact "data_io/\ninput_reader.py\noutput_writer.py\nlogger.py" as io
+      }
+    }
+  }
+}
+
+actor "Планировщик производства" as planner
+artifact "data/default_data.json\nВходные параметры JSON" as inputfile
+artifact "data/results/solution.json\nРезультат оптимизации JSON" as outputfile
+artifact "data/results/calculation.log\nЖурнал расчета" as logfile
+
+planner --> app : запуск из командной строки
+app --> inputfile : чтение JSON
+app --> outputfile : запись / перезапись JSON
+app --> logfile : добавление записей
+
+note right of app
+  Локальное CLI-приложение.
+  Внешний сервер, СУБД, веб-интерфейс,
+  API и подключение к оборудованию
+  в текущей реализации отсутствуют.
+end note
+
+note bottom of outputfile
+  OutputWriter сначала записывает
+  временный файл solution.json.tmp,
+  затем заменяет целевой файл
+  с помощью os.replace().
+end note
+@enduml

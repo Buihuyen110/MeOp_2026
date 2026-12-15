@@ -1,0 +1,287 @@
+@startuml 'Диаграмма классов приложения EcoFiber — компактная компоновка. Связи сгруппированы по пакетам; вспомогательные функции показаны отдельно.'
+
+top to bottom direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+skinparam nodesep 38
+skinparam ranksep 42
+skinparam ArrowColor #526579
+skinparam ArrowThickness 1
+skinparam packageBorderColor #8293A5
+skinparam packageFontStyle bold
+skinparam classBorderColor #526579
+skinparam classBackgroundColor #F8FAFC
+skinparam classHeaderBackgroundColor #E8EEF5
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #C7B77A
+hide empty members
+
+' ------------------------------------------------------------
+' 1. Предметные и входные параметры
+' ------------------------------------------------------------
+package "model · параметры" as PARAM {
+  class ModelParameters <<dataclass>> {
+    +planning_horizon: int
+    +base_demand: Tuple
+    +scenarios(): Tuple
+    +good_rate(product_index, quality_index): float
+    +joint_probability(demand_index, quality_index): float
+  }
+
+  together {
+    class ProductParameters <<dataclass>> {
+      +name: str
+      +price: float
+      +production_cost: float
+      +good_rate: float
+      +bagasse_usage: float
+      +m1_time: float
+      +m2_time: float
+    }
+    class DemandScenario <<dataclass>> {
+      +name: str
+      +coefficient: float
+      +probability: float
+    }
+    class QualityScenario <<dataclass>> {
+      +name: str
+      +defect_adjustment: float
+      +probability: float
+    }
+  }
+
+  together {
+    class WarehouseParameters <<dataclass>> {
+      +initial_stock: float
+      +weekly_delivery: float
+      +max_capacity: float
+      +intermediate_stock_limit: float
+    }
+    class MachineParameters <<dataclass>> {
+      +m1_capacity: float
+      +m2_capacity: float
+      +m1_overtime_max: float
+      +m2_overtime_max: float
+      +m1_overtime_cost: float
+      +m2_overtime_cost: float
+    }
+    class ProcurementParameters <<dataclass>> {
+      +additional_bagasse_cost: float
+    }
+    class GridParameters <<dataclass>> {
+      +min_stock: float
+      +max_stock: float
+      +step: float
+      +number_of_intervals: int
+      +number_of_nodes: int
+      +get_nodes(): Tuple[float, ...]
+    }
+  }
+}
+
+' ------------------------------------------------------------
+' 2. Построение недельной LP-задачи
+' ------------------------------------------------------------
+package "model · недельная задача" as WEEKLY {
+  class ProductionModel {
+    +build_weekly_problem(week, start_stock, continuation_segments, tolerance): WeeklyLPProblem
+    +check_feasibility(week, problem, solution): None
+    +calculate_weekly_profit(...): float
+  }
+
+  class WeeklyLPProblem <<dataclass>> {
+    +c: ndarray
+    +A: List
+    +b: List
+    +senses: List[str]
+    +layout: WeeklyVariableLayout
+  }
+
+  class WeeklyVariableLayout <<dataclass>> {
+    +x_start: int
+    +y_start: int
+    +stock_index: int
+    +overtime_m1_index: int
+    +overtime_m2_index: int
+    +extra_bagasse_index: int
+    +continuation_index: Optional[int]
+    +number_of_variables: int
+    +number_of_products: int
+    +number_of_demand_scenarios: int
+    +number_of_quality_scenarios: int
+  }
+}
+
+' ------------------------------------------------------------
+' 3. Алгоритмы оптимизации
+' ------------------------------------------------------------
+package "solvers" as SOLVERS {
+  class SolverInterface {
+    -_method: str
+    -_solver_options: dict
+    +method: str
+    +available_methods: tuple
+    +solve(params: ModelParameters): BellmanResult
+  }
+
+  class BellmanSolver {
+    -params: ModelParameters
+    -production_model: ProductionModel
+    -grid: ndarray
+    -value_functions: Dict
+    -total_lp_solves: int
+    +backward_pass(): Dict
+    +forward_pass(): List[WeeklySolution]
+    +solve(): BellmanResult
+    -_solve_week(week, start_stock, next_value): WeeklySolution
+    -_build_value_function(values): PiecewiseLinearValue
+    -_interpolate_value(...): float
+  }
+
+  class PiecewiseLinearValue <<dataclass>> {
+    +grid: ndarray
+    +values: ndarray
+    +alpha: ndarray
+    +beta: ndarray
+  }
+
+  class WeeklySolution <<dataclass>> {
+    +week: int
+    +start_stock: float
+    +production: ndarray
+    +sales: ndarray
+    +end_stock: float
+    +overtime_m1: float
+    +overtime_m2: float
+    +extra_bagasse: float
+    +continuation_value: float
+    +weekly_profit: float
+    +objective_value: float
+    +simplex_iterations: int
+  }
+
+  class BellmanResult <<dataclass>> {
+    +status: str
+    +value_functions: Dict
+    +production_plan: List[WeeklySolution]
+    +total_expected_profit: Optional[float]
+    +total_lp_solves: int
+    +grid_start_value: Optional[float]
+    +approximation_gap: Optional[float]
+  }
+
+  class "solve_lp()" as solve_lp <<function>>
+  class SimplexSolver {
+    +solve(c, A, b, senses): SimplexResult
+  }
+  class SimplexResult <<dataclass>> {
+    +status: str
+    +x: ndarray
+    +objective_value: float
+    +iterations: int
+  }
+}
+
+' ------------------------------------------------------------
+' 4. Ввод, вывод и журналирование
+' ------------------------------------------------------------
+package "data_io" as IO {
+  class InputReader {
+    +read_parameters(): ModelParameters
+    -_build_parameters(data): ModelParameters
+  }
+  class OutputWriter {
+    +write_result(result: BellmanResult): Path
+    -_serialize_result(result): Dict
+    -_serialize_week(week): Dict
+    -_serialize_value_function(value_function): Dict
+  }
+  class ModelLogger {
+    +log_start(params): None
+    +log_result(result): None
+    +log_exception(message, error): None
+    +info(message, *args): None
+    +warning(message, *args): None
+    +error(message, *args): None
+  }
+}
+
+' ------------------------------------------------------------
+' 5. Функции приложения
+' ------------------------------------------------------------
+package "точки входа и служебные функции" as ENTRY {
+  class "main()" as main_fn <<function>>
+  class "print_results(params, result)" as print_results <<function>>
+  class "validate_parameters()" as validate_parameters <<function>>
+  class "load_parameters()" as load_parameters <<function>>
+  class "save_result()" as save_result <<function>>
+  class "get_logger()" as get_logger <<function>>
+}
+
+' ------------------------------------------------------------
+' 6. Основные отношения. Композиции параметров собраны в одном блоке.
+' ------------------------------------------------------------
+ModelParameters "1" *-- "1..*" ProductParameters : products
+ModelParameters "1" *-- "1..*" DemandScenario : demand_scenarios
+ModelParameters "1" *-- "1..*" QualityScenario : quality_scenarios
+ModelParameters "1" *-- "1" WarehouseParameters : warehouse
+ModelParameters "1" *-- "1" MachineParameters : machines
+ModelParameters "1" *-- "1" ProcurementParameters : procurement
+ModelParameters "1" *-- "1" GridParameters : grid
+
+ProductionModel ..> ModelParameters : использует
+ProductionModel ..> WeeklyLPProblem : формирует
+WeeklyLPProblem *-- WeeklyVariableLayout : layout
+
+SolverInterface ..> BellmanSolver : запускает
+BellmanSolver *-- ProductionModel : использует
+BellmanSolver ..> ModelParameters : получает параметры
+BellmanSolver ..> WeeklySolution : формирует план
+BellmanSolver ..> PiecewiseLinearValue : строит функции ценности
+BellmanSolver ..> BellmanResult : возвращает результат
+BellmanSolver ..> solve_lp : решает недельную LP-задачу
+solve_lp ..> SimplexSolver : использует
+SimplexSolver ..> SimplexResult : возвращает
+
+InputReader ..> ModelParameters : создает
+InputReader ..> validate_parameters : проверяет
+OutputWriter ..> BellmanResult : сохраняет
+ModelLogger ..> ModelParameters : журналирует
+ModelLogger ..> BellmanResult : журналирует
+
+load_parameters ..> InputReader : вызывает
+save_result ..> OutputWriter : вызывает
+get_logger ..> ModelLogger : создает
+main_fn ..> load_parameters
+main_fn ..> SolverInterface
+main_fn ..> save_result
+main_fn ..> get_logger
+main_fn ..> print_results
+
+' Скрытые связи задают порядок размещения и не обозначают зависимости.
+PARAM -[hidden]down- WEEKLY
+WEEKLY -[hidden]down- SOLVERS
+SOLVERS -[hidden]down- IO
+IO -[hidden]down- ENTRY
+
+note right of BellmanSolver
+  Полный горизонт (12 недель)
+  оптимизируется методом Беллмана.
+  Для каждой недельной LP-задачи
+  вызывается solve_lp(), использующая
+  двухфазный симплекс.
+
+  Учитываются 3 сценария спроса
+  × 3 сценария качества.
+end note
+
+note bottom of ENTRY
+  Функции показаны как функции модулей,
+  а не как отдельные классы приложения.
+end note
+
+@enduml

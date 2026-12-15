@@ -1,0 +1,109 @@
+@startuml 'Диаграмма последовательности основного сценария запуска EcoFiber'
+ autonumber
+actor "Планировщик" as User
+participant "main.py\nmain()" as Main
+participant "get_logger() /\nModelLogger" as Logger
+participant "load_parameters()" as Loader
+participant "InputReader" as Reader
+participant "validate_parameters()" as Validator
+participant "SolverInterface" as Interface
+participant "BellmanSolver" as Bellman
+participant "ProductionModel" as Model
+participant "solve_lp()" as SolveLP
+participant "SimplexSolver" as Simplex
+participant "OutputWriter" as Writer
+
+User -> Main : запуск приложения
+activate Main
+Main -> Logger : get_logger()
+Logger --> Main : logger
+Main -> Logger : info("Начало работы приложения")
+Main -> Loader : load_parameters()
+activate Loader
+Loader -> Reader : создать InputReader
+Loader -> Reader : read_parameters()
+activate Reader
+Reader -> Reader : прочитать default_data.json
+Reader -> Reader : _build_parameters(data)
+Reader -> Validator : validate_parameters(params)
+activate Validator
+Validator --> Reader : параметры проверены
+ deactivate Validator
+Reader --> Loader : ModelParameters
+ deactivate Reader
+Loader --> Main : params
+ deactivate Loader
+Main -> Logger : log_start(params)
+
+Main -> Interface : SolverInterface(method="bellman")
+activate Interface
+Main -> Interface : solve(params)
+Interface -> Bellman : создать BellmanSolver(params)
+Interface -> Bellman : solve()
+activate Bellman
+
+Bellman -> Bellman : backward_pass()
+loop Недели от 12 к 1
+  loop Каждый узел запаса сетки (0..600 кг, шаг 10 кг)
+    Bellman -> Model : build_weekly_problem(week, stock, continuation)
+    activate Model
+    Model --> Bellman : WeeklyLPProblem
+    deactivate Model
+    Bellman -> SolveLP : solve_lp(c, A, b, senses, ...)
+    activate SolveLP
+    SolveLP -> Simplex : создать SimplexSolver
+    SolveLP -> Simplex : solve(c, A, b, senses)
+    activate Simplex
+    Simplex --> SolveLP : SimplexResult
+    deactivate Simplex
+    SolveLP --> Bellman : SimplexResult
+    deactivate SolveLP
+    Bellman -> Model : check_feasibility(week, problem, solution)
+    Model --> Bellman : допустимость подтверждена
+    Bellman -> Bellman : сохранить значение LP в узле
+  end
+  Bellman -> Bellman : построить кусочно-линейную функцию ценности
+end
+
+Bellman -> Bellman : forward_pass()
+loop Недели от 1 до 12
+  Bellman -> Model : build_weekly_problem(week, фактический запас, continuation)
+  Model --> Bellman : WeeklyLPProblem
+  Bellman -> SolveLP : solve_lp(...)
+  SolveLP -> Simplex : создать SimplexSolver и вызвать solve()
+  Simplex --> SolveLP : SimplexResult
+  SolveLP --> Bellman : SimplexResult
+  Bellman -> Model : check_feasibility(...)
+  Model --> Bellman : результат проверки
+  Bellman -> Bellman : сохранить недельный план и обновить запас
+end
+Bellman -> Bellman : рассчитать прибыль и approximation_gap
+Bellman --> Interface : BellmanResult
+ deactivate Bellman
+Interface --> Main : BellmanResult
+ deactivate Interface
+
+Main -> Logger : log_result(result)
+Main -> Main : print_results(params, result)
+Main -> Writer : save_result(result)
+activate Writer
+Writer -> Writer : write_result(result)
+Writer -> Writer : сериализация результата в JSON
+Writer -> Writer : запись .tmp и os.replace()
+Writer --> Main : путь solution.json
+ deactivate Writer
+Main -> Logger : info(путь сохранения)
+
+alt result.status != "optimal"
+  Main -> Logger : error("Оптимизация не завершилась успешно")
+else result.status == "optimal"
+  note right of Main : Результат сохранен и обработка завершена успешно.
+end
+Main --> User : вывод производственного плана и статуса
+ deactivate Main
+
+opt Исключение при загрузке, расчете или сохранении
+  Main -> Logger : log_exception(message, error)
+  Main --> User : повторное возбуждение исключения
+end
+@enduml
