@@ -9,7 +9,7 @@ import math
 from pathlib import Path
 from typing import Any, Dict, Optional, Union
 
-from model.parameters import (
+from ..model.parameters import (
     DemandScenario,
     QualityScenario,
     GridParameters,
@@ -19,7 +19,7 @@ from model.parameters import (
     ProcurementParameters,
     WarehouseParameters,
 )
-from model.validation import validate_parameters
+from ..model.validation import validate_parameters
 
 
 PathLike = Union[str, Path]

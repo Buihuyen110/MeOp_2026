@@ -2,13 +2,19 @@
 
 from math import isclose, isfinite
 
-from model.parameters import ModelParameters
+from .parameters import ModelParameters
 
 
 def validate_parameters(params: ModelParameters) -> None:
     """Проверить полноту, типы и согласованность параметров модели."""
     if not isinstance(params, ModelParameters):
         raise TypeError("params must be a ModelParameters object.")
+    print("Actual class:", type(params))
+    print("Expected class:", ModelParameters)
+    print("Actual module:", type(params).__module__)
+    print("Expected module:", ModelParameters.__module__)
+    print("Same class:", type(params) is ModelParameters)
+
 
     if params.planning_horizon <= 0:
         raise ValueError("Planning horizon must be positive.")

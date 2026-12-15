@@ -2,8 +2,8 @@
 
 from math import isclose
 
-from model.parameters import get_default_parameters
-from data_io.input_reader import load_parameters
+from src.model.parameters import get_default_parameters
+from src.data_io.input_reader import load_parameters
 
 
 def test_default_parameters_have_expected_structure():

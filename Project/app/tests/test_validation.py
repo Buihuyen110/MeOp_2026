@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from model.parameters import get_default_parameters
-from model.validation import validate_parameters
+from src.model.parameters import get_default_parameters
+from src.model.validation import validate_parameters
 
 
 def test_default_parameters_are_valid():

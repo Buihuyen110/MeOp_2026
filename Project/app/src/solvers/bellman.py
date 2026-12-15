@@ -14,7 +14,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from model.parameters import ModelParameters
+from ..model.parameters import ModelParameters
 from solvers.simplex import solve_lp
 from model.production_model import ProductionModel
 

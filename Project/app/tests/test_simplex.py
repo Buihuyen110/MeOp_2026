@@ -1,7 +1,7 @@
 """Модульные тесты решателя Simplex."""
 
 import pytest
-from solvers.simplex import solve_lp
+from src.solvers.simplex import solve_lp
 
 
 def test_simplex_solves_bounded_maximization_problem():

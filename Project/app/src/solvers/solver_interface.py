@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import Any, ClassVar
 
-from model.parameters import ModelParameters
-from solvers.bellman import BellmanResult, BellmanSolver
+from ..model.parameters import ModelParameters
+from .bellman import BellmanResult, BellmanSolver
 
 
 class SolverInterface:

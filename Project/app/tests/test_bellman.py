@@ -3,10 +3,10 @@
 import pytest
 import numpy as np
 
-from model.parameters import get_default_parameters
-from model.validation import validate_parameters
-from solvers.bellman import BellmanSolver
-from model.production_model import ProductionModel
+from src.model.parameters import get_default_parameters
+from src.model.validation import validate_parameters
+from src.solvers.bellman import BellmanSolver
+from src.model.production_model import ProductionModel
 
 
 @pytest.fixture(scope="module")

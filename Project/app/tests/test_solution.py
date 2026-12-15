@@ -10,9 +10,9 @@ import json
 import numpy as np
 import pytest
 
-from model.parameters import get_default_parameters
-from solvers.bellman import solve_bellman
-from data_io.output_writer import OutputWriter
+from src.model.parameters import get_default_parameters
+from src.solvers.bellman import solve_bellman
+from src.data_io.output_writer import OutputWriter
 
 
 @pytest.fixture(scope="module")

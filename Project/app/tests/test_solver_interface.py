@@ -2,9 +2,9 @@
 
 import pytest
 
-from model.parameters import get_default_parameters
-import solvers.solver_interface as solver_interface_module
-from solvers.solver_interface import SolverInterface
+from src.model.parameters import get_default_parameters
+import src.solvers.solver_interface as solver_interface_module
+from src.solvers.solver_interface import SolverInterface
 
 
 def test_interface_exposes_bellman_method():

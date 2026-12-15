@@ -12,8 +12,7 @@ from typing import Any, Dict, Optional, Union
 
 import numpy as np
 
-from solvers.bellman import BellmanResult, PiecewiseLinearValue, WeeklySolution
-
+from ..solvers.bellman import BellmanResult, PiecewiseLinearValue, WeeklySolution
 
 PathLike = Union[str, Path]
 
