@@ -1,0 +1,128 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="tDCqkj4oYmymkFTua9l7">
+    <mxGraphModel dx="1248" dy="1477" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="BShfCI6pdKtCUWFIJdLV-3" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jLN-BH5CemCDJOremGMf-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=50;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Начало&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="146.5" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-16" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;shapeInside=1;fixedSize=1;" value="Ввод t, Sₜ₋₁, Dᵢ,ₜ и коэффициентов функции Vₜ₊₁(S)" vertex="1">
+          <mxGeometry height="60" width="200" x="96.5" y="22.5" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-4" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="76Z6GGGGhYLlpXbjToRW-8">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="196.5" y="27.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-3" parent="1" style="rounded=0;whiteSpace=wrap;" value="Формирование переменных &#xa;xᵢ,ₜ, yᵢ,ₜ,ₖ,ₗ, Rₜ, o₁,ₜ, o₂,ₜ, eₜ " vertex="1">
+          <mxGeometry height="40" width="263" x="65" y="109.5" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-18" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Формирование целевой функции ожидаемой прибыли с учётом затрат на сверхурочную работу и дополнительное сырьё&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="60" width="250" x="78" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-20" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Формирование ограничений по сырью и мощностям M1, M2&amp;nbsp;и сверхурочной работе&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="40" width="250" x="78" y="411" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-21" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Формирование ограничений продаж по качеству и сценариям спроса&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="40" width="250" x="78" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-22" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="76Z6GGGGhYLlpXbjToRW-21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Формирование ограничений отсутствия дефицита продукции для всех девяти комбинаций сценариев&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="50" width="250" x="78" y="541" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-23" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-8" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Вызов симплекс-метода&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="40" width="250" x="78" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-24" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-25" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-9" parent="1" style="rhombus;whiteSpace=wrap;shapeInside=1;" value="Получено оптимальное решение?" vertex="1">
+          <mxGeometry height="60" width="200" x="103" y="751" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-26" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-10" parent="1" style="rounded=0;whiteSpace=wrap;" value="Сохранение оптимальных значений &#xa;x, y, R и z" vertex="1">
+          <mxGeometry height="40" width="250" x="78" y="861" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-27" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-12" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;shapeInside=1;fixedSize=1;" value="Передача результата вызывающему алгоритму" vertex="1">
+          <mxGeometry height="50" width="200" x="103" y="931" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=50;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Конец&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="153" y="1001" as="geometry" />
+        </mxCell>
+        <mxCell id="BShfCI6pdKtCUWFIJdLV-2" edge="1" parent="1" source="jLN-BH5CemCDJOremGMf-14" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="BShfCI6pdKtCUWFIJdLV-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jLN-BH5CemCDJOremGMf-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Передача статуса ошибки вызывающему алгоритму&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="50" width="155" x="-107" y="756" as="geometry" />
+        </mxCell>
+        <mxCell id="BShfCI6pdKtCUWFIJdLV-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;arcSize=50;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Конец&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="-79.5" y="831" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-16" edge="1" parent="1" source="76Z6GGGGhYLlpXbjToRW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Введение вспомогательной переменной zₜ&amp;nbsp;и коэффициентов функции&amp;nbsp;Vₜ₊₁(S)" vertex="1">
+          <mxGeometry height="40" width="250" x="260" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-15" edge="1" parent="1" source="76Z6GGGGhYLlpXbjToRW-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Использование терминального условия&amp;nbsp;&lt;div&gt;V₁₃ = 0&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="250" x="-103.5" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-13" edge="1" parent="1" source="76Z6GGGGhYLlpXbjToRW-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="76Z6GGGGhYLlpXbjToRW-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="21.5" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-14" edge="1" parent="1" source="76Z6GGGGhYLlpXbjToRW-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="76Z6GGGGhYLlpXbjToRW-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-8" parent="1" style="rhombus;whiteSpace=wrap;shapeInside=1;" value="t &lt; 12" vertex="1">
+          <mxGeometry height="60" width="200" x="96.5" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-23" edge="1" parent="1" source="76Z6GGGGhYLlpXbjToRW-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="jLN-BH5CemCDJOremGMf-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="76Z6GGGGhYLlpXbjToRW-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Добавление ограничений кусочно-линейной функции ценности" vertex="1">
+          <mxGeometry height="40" width="250" x="78" y="616" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

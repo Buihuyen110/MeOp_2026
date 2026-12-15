@@ -1,0 +1,68 @@
+{
+    "analysis": "Bellman state-grid step sensitivity",
+    "created_at_utc": "2026-12-14T20:18:40.911414+00:00",
+    "source_config": "D:\\MeOp\\Project\\app\\data\\default_data.json",
+    "baseline_step_kg": 10.0,
+    "planning_horizon_weeks": 12,
+    "number_of_products": 3,
+    "number_of_demand_scenarios": 3,
+    "number_of_quality_scenarios": 3,
+    "number_of_joint_scenarios": 9,
+    "stock_grid": {
+        "min_stock_kg": 0.0,
+        "max_stock_kg": 600.0
+    },
+    "results": [
+        {
+            "delta_S_kg": 20.0,
+            "grid_nodes": 31,
+            "status": "optimal",
+            "total_expected_profit_vnd": 41590659.16136095,
+            "grid_start_value_vnd": 41588833.89490448,
+            "approximation_gap_vnd": 1825.2664564698935,
+            "total_lp_solves": 384,
+            "calculation_time_seconds": 4.237091,
+            "total_overtime_m1_hours": 0.0,
+            "total_overtime_m2_hours": 27.808853583426725,
+            "total_additional_bagasse_kg": 33.3291302351637,
+            "production_weeks": 12,
+            "result_file": "D:\\MeOp\\Project\\app\\data\\results\\sensitivity\\sensitivity_delta20.json",
+            "error": null,
+            "profit_change_vs_baseline_percent": 0.0
+        },
+        {
+            "delta_S_kg": 10.0,
+            "grid_nodes": 61,
+            "status": "optimal",
+            "total_expected_profit_vnd": 41590659.16136095,
+            "grid_start_value_vnd": 41590634.5333415,
+            "approximation_gap_vnd": 24.62801945209503,
+            "total_lp_solves": 744,
+            "calculation_time_seconds": 9.363042,
+            "total_overtime_m1_hours": 0.0,
+            "total_overtime_m2_hours": 27.808853583426725,
+            "total_additional_bagasse_kg": 33.3291302351637,
+            "production_weeks": 12,
+            "result_file": "D:\\MeOp\\Project\\app\\data\\results\\sensitivity\\sensitivity_delta10.json",
+            "error": null,
+            "profit_change_vs_baseline_percent": 0.0
+        },
+        {
+            "delta_S_kg": 5.0,
+            "grid_nodes": 121,
+            "status": "optimal",
+            "total_expected_profit_vnd": 41590659.16136096,
+            "grid_start_value_vnd": 41590659.16128571,
+            "approximation_gap_vnd": 7.524341344833374e-05,
+            "total_lp_solves": 1464,
+            "calculation_time_seconds": 33.821806,
+            "total_overtime_m1_hours": 0.0,
+            "total_overtime_m2_hours": 27.80885358342672,
+            "total_additional_bagasse_kg": 33.32913023516356,
+            "production_weeks": 12,
+            "result_file": "D:\\MeOp\\Project\\app\\data\\results\\sensitivity\\sensitivity_delta5.json",
+            "error": null,
+            "profit_change_vs_baseline_percent": 1.7914071926625427e-14
+        }
+    ]
+}
